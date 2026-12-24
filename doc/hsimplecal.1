@@ -1,0 +1,393 @@
+.\" -*- coding: utf-8 -*-
+.\" Manual page for hsimplecal. View it without installing: man -l doc/hsimplecal.1
+.TH HSIMPLECAL 1 "2026-12-23" "hsimplecal 1.0.0" "User Commands"
+.SH NAME
+hsimplecal \- lightweight Hijri calendar applet for GTK3
+.SH SYNOPSIS
+.B hsimplecal
+.RB [ next_month | prev_month ]
+.br
+.B hsimplecal
+.BR \-h | \-\-help | \-v | \-\-version
+.SH DESCRIPTION
+.B hsimplecal
+shows a small Hijri (Umm al\-Qura) calendar in a popup window, modelled on
+.BR gsimplecal (1).
+Running it shows the calendar; running it again while the calendar is open
+closes it, which makes it easy to bind to a panel clock or a hotkey.
+.PP
+Each day shows the Hijri day number and, optionally, the Gregorian day below it.
+The selected day is written out at the bottom. World clocks can be shown under
+the calendar, or on their own.
+.PP
+The calendar data is compiled into the program (it comes from the hijridate
+library), so no Python is needed.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print a usage summary and exit with status 2.
+.TP
+.BR \-v ", " \-\-version
+Print the version and exit.
+.SH COMMANDS
+.TP
+.I "(no command)"
+Show the calendar, or close it if it is already running.
+.TP
+.B next_month
+Show the next Hijri month in the running calendar. If none is running, start
+one.
+.TP
+.B prev_month
+The same, for the previous month.
+.SH KEYS
+.TP
+.BR n ", " Page_Down
+Next month. With Shift: next year.
+.TP
+.BR p ", " Page_Up
+Previous month. With Shift: previous year.
+.TP
+.BR h ", " Left
+Previous day.
+.TP
+.BR l ", " Right
+Next day.
+.TP
+.BR k ", " Up
+Previous week.
+.TP
+.BR j ", " Down
+Next week.
+.TP
+.BR g ", " Home
+Go to today.
+.TP
+.B Enter
+Run
+.B external_viewer
+for the selected day.
+.TP
+.BR Escape ", " Ctrl+Q ", " Ctrl+W
+Close the calendar.
+.PP
+The movement keys keep these meanings in right\-to\-left layouts, so in a
+mirrored window Left moves the highlight to the right.
+.SH MOUSE
+.TP
+Click a day
+Select it. Clicking a dimmed day of a neighbouring month switches to that month.
+.TP
+Double\-click a day
+Run
+.B external_viewer
+for it.
+.TP
+The \(Fo \(fo \(fc \(Fc buttons
+The double arrows change the year and the single arrows the month. In
+left\-to\-right layouts the left buttons go back and the right ones forward; in
+right\-to\-left layouts it is the other way round. The buttons look and sit the
+same in both.
+.SH CONFIGURATION
+The configuration is read from
+.I $XDG_CONFIG_HOME/hsimplecal/config
+(usually
+.IR ~/.config/hsimplecal/config ),
+or, if that does not exist, from
+.I hsimplecal/config
+in
+.I $XDG_CONFIG_DIRS
+(usually
+.IR /etc/xdg ).
+Only the first file found is read.
+.PP
+The format is that of gsimplecal: one
+.I "key = value"
+per line, and lines starting with # are comments. Yes/no options accept
+.BR 1 / 0 ,
+.BR true / false ,
+.BR yes / no
+and
+.BR on / off .
+Unknown keys are ignored. Defaults are shown in parentheses.
+.SS Calendar
+.TP
+.BR hijri_lang " (en)"
+.BR en ", " ar ", " bn " or " tr .
+See
+.BR LANGUAGES .
+.TP
+.BR hijri_offset " (0)"
+Shift every Hijri date by this many days, from \-2 to 2, to follow the local
+moon sighting. See
+.BR "MOON SIGHTING" .
+.TP
+.BR show_gregorian " (1)"
+Show the Gregorian calendar alongside: the small Gregorian day in each cell, the
+Gregorian month(s) under the title, the Gregorian date at the bottom, and the
+era
+labels after the years. With 0 only Hijri is shown, and the AH label is dropped.
+.TP
+.BR week_start " (sunday)"
+First weekday column: a day name, its first three letters, or 1 (Monday) to
+7 (Sunday).
+.TP
+.BR mark_today " (1)"
+Outline and embolden today.
+.TP
+.BR show_week_numbers " (0)"
+Show the Hijri week number of each row, divided from the dates by a line. Week 1
+is the week that contains 1 Muharram and weeks start on
+.BR week_start ,
+so a year has 50 or 51 weeks and its last days can already be in week 1 of the
+next one.
+.TP
+.BR show_calendar " (1)"
+With 0, show only the world clocks.
+.TP
+.BR external_viewer " (unset)"
+Command run for a day. See
+.BR "EXTERNAL VIEWER" .
+.SS Window
+.TP
+.BR mainwindow_decorated " (0)"
+Let the window manager draw a frame and title bar.
+.TP
+.BR mainwindow_keep_above " (1)"
+Keep the window above others.
+.TP
+.BR mainwindow_sticky " (0)"
+Show the window on all workspaces.
+.TP
+.BR mainwindow_skip_taskbar " (1)"
+Do not list the window in the taskbar.
+.TP
+.BR mainwindow_resizable " (1)"
+Allow resizing. Tiling window managers may treat a non\-resizable window as
+floating.
+.TP
+.BR mainwindow_position " (mouse)"
+.BR mouse ", " center " or " none .
+.TP
+.BR mainwindow_xoffset ", " mainwindow_yoffset " (0)"
+Pixels to move the window after it has been placed.
+.TP
+.BR close_on_unfocus " (0)"
+Close when the window loses focus.
+.TP
+.BR close_on_mouseleave " (0)"
+Close when the pointer leaves the window.
+.TP
+.BR force_lang " (unset)"
+Set
+.B LANG
+for hsimplecal before GTK starts. See
+.BR "RIGHT\-TO\-LEFT LAYOUT" .
+.SS World clocks
+.TP
+.BR show_timezones " (0)"
+Show the clocks.
+.TP
+.BR clock_format " (%H:%M)"
+Format of the clocks, as in
+.BR strftime (3).
+The clocks are updated every second if the format contains %S, otherwise every
+30 seconds.
+.TP
+.B clock_label
+Add a clock with this name. Repeat for more clocks.
+.TP
+.B clock_tz
+Time zone of the clock named by the preceding
+.BR clock_label ,
+for example :Asia/Riyadh or :UTC. Empty means local time.
+.SH LANGUAGES
+.B hijri_lang
+selects the month and day names, the weekday column headers and the digits:
+.TP
+.B en
+Sun Mon Tue Wed Thu Fri Sat; digits 0123456789.
+.TP
+.B tr
+Paz Pzt Sal Çar Per Cum Cmt; digits 0123456789.
+.TP
+.B bn
+রবি সোম মঙ্গল বুধ বৃহ শুক্র শনি; Bengali digits ০১২৩৪৫৬৭৮৯.
+.TP
+.B ar
+One letter per day:
+ح ن ث ر خ ج س.
+Eastern Arabic digits:
+٠١٢٣٤٥٦٧٨٩.
+.PP
+The digits apply to the calendar and the world clocks. Clock labels are shown
+as written, and
+.B external_viewer
+receives ASCII digits. Weekday and month names that
+.B clock_format
+produces (%a, %b and so on) come from the system locale, not from
+.BR hijri_lang .
+The date at the bottom of the calendar uses the full weekday name; Arabic Monday
+is spelled الاثنين.
+.SH MOON SIGHTING
+hsimplecal follows the calculated Umm al\-Qura calendar. If a month is announced
+on another day where you are, set
+.B hijri_offset
+to the difference:
+.TP
+.B \-1
+The month began one day later than in Umm al\-Qura, so your Hijri date is one
+day behind it.
+.TP
+.B 1
+The month began one day earlier, so your Hijri date is one day ahead.
+.PP
+For example, Umm al\-Qura has 1 Ramadan 1448 on 8 February 2027. With
+.B hijri_offset = \-1
+it is shown on 9 February:
+.PP
+.RS
+.EX
+hijri_offset = \-1
+.EE
+.RE
+.PP
+The offset applies to every month, past and future, not only the current one, so
+check it again when the next month is announced. Month lengths stay those of
+Umm al\-Qura, and Gregorian dates and weekdays are not affected. A change takes
+effect the next time the calendar is opened.
+.SH RIGHT\-TO\-LEFT LAYOUT
+The layout direction follows the locale, not
+.BR hijri_lang .
+For a mirrored window with Arabic names, use:
+.PP
+.RS
+.EX
+hijri_lang = ar
+force_lang = ar_SA.UTF\-8
+.EE
+.RE
+.PP
+This needs the ar_SA.UTF\-8 locale to be enabled on the system and GTK's Arabic
+translation to be installed. On Void Linux, enable the locale in
+.I /etc/default/libc\-locales
+and run
+.BR "xbps\-reconfigure \-f glibc\-locales" ;
+on Arch Linux, enable it in
+.I /etc/locale.gen
+and run
+.BR locale\-gen .
+.SH EXTERNAL VIEWER
+The
+.B external_viewer
+command is run by
+.BR "/bin/sh \-c" .
+First {hy}, {hm} and {hd} are replaced by the Hijri year, month and day of the
+selected date (4, 2 and 2 digits). The result is then passed through
+.BR strftime (3)
+with the Gregorian date, so viewer commands written for gsimplecal work
+unchanged. For example:
+.PP
+.RS
+.EX
+external_viewer = notify\-send "Hijri {hy}\-{hm}\-{hd}" "%A %d %B %Y"
+.EE
+.RE
+.SH ENVIRONMENT
+.TP
+.BR XDG_CONFIG_HOME ", " XDG_CONFIG_DIRS
+Where the configuration file is looked up.
+.TP
+.B XDG_RUNTIME_DIR
+Where the pid file is kept.
+.TP
+.B LANG
+Locale for the layout direction and clock names;
+.B force_lang
+overrides it.
+.TP
+.B TZ
+Local time zone.
+.SH FILES
+.TP
+.I ~/.config/hsimplecal/config
+User configuration.
+.TP
+.I /etc/xdg/hsimplecal/config
+System\-wide configuration.
+.TP
+.I $XDG_RUNTIME_DIR/hsimplecal.pid
+Used to find the running calendar. Without
+.B XDG_RUNTIME_DIR
+it is kept in
+.IR ~/.cache .
+.TP
+.I /usr/local/share/hsimplecal/config.example
+Commented example configuration (under
+.I /usr/share
+for distribution packages).
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+The running calendar could not be reached, the display could not be opened, or
+today is outside the supported range.
+.TP
+.B 2
+Unknown argument, or after
+.BR \-\-help .
+.SH EXAMPLES
+Panel clock in
+.IR tint2rc :
+.PP
+.RS
+.EX
+clock_lclick_command = hsimplecal
+clock_rclick_command = hsimplecal prev_month
+.EE
+.RE
+.PP
+Key binding in i3:
+.PP
+.RS
+.EX
+bindsym $mod+c exec hsimplecal
+.EE
+.RE
+.PP
+Arabic calendar with two world clocks:
+.PP
+.RS
+.EX
+hijri_lang = ar
+show_timezones = 1
+clock_format = %H:%M
+clock_label = مكة
+clock_tz = :Asia/Riyadh
+clock_label = UTC
+clock_tz = :UTC
+.EE
+.RE
+.SH NOTES
+The supported range is 1 Muharram 1343 AH (1 August 1924) to 30 Dhu al\-Hijjah
+1500 AH (16 November 2077). Navigation stops at these limits.
+.B hijri_offset
+moves the Gregorian ends of the range by the same number of days.
+.PP
+Umm al\-Qura is a calculated calendar. It can differ by a day from local moon
+sighting. Do not rely on it alone for religious observances; follow your local
+announcement.
+.PP
+Window placement options are honoured by X11 window managers. Wayland
+compositors generally ignore them; run with
+.B GDK_BACKEND=x11
+or use a compositor rule.
+.SH SEE ALSO
+.BR gsimplecal (1),
+.BR strftime (3)
+.SH CREDITS
+Behaviour, command line and configuration format follow gsimplecal by Dmitry
+Medvinsky. The Umm al\-Qura data and names come from hijridate by Mohammed
+Alshehri (MIT License).

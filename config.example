@@ -1,0 +1,70 @@
+# hsimplecal configuration
+# Copy to ~/.config/hsimplecal/config
+#
+# The format is identical to gsimplecal's: "key = value", '#' starts a comment.
+# Booleans accept 1/0, true/false, yes/no, on/off.
+
+# ---- Hijri specific ---------------------------------------------------------
+
+# Language for Hijri month names and weekday names: en, ar, bn or tr.
+# The language also selects the weekday row and the digits (calendar and clocks):
+#   en  Sun Mon Tue ...          digits 0123456789
+#   tr  Paz Pzt Sal ...          digits 0123456789
+#   bn  রবি সোম মঙ্গল ...         digits ০১২৩৪৫৬৭৮৯
+#   ar  ح ن ث ر خ ج س (1 letter)  digits ٠١٢٣٤٥٦٧٨٩
+# For a right-to-left (mirrored) layout with "ar", also set force_lang below.
+hijri_lang = en
+
+# Adjust the Hijri date for your local moon sighting, from -2 to 2 days.
+#   -1: the month began one day later than in Umm al-Qura
+#    1: the month began one day earlier than in Umm al-Qura
+# It applies to every month, so check it again when the next month is announced.
+hijri_offset = 0
+
+# Show the Gregorian calendar alongside: small Gregorian day in each cell, the
+# Gregorian month(s) under the title, a Gregorian line in the footer, and the
+# era labels after the years (AH / هـ and CE / م).
+# With 0 only Hijri is shown, and the "AH" / "هـ" label is dropped as well.
+show_gregorian = 1
+
+# First day of the week: sunday, monday, saturday, ... (default: sunday)
+week_start = sunday
+
+# ---- Same as gsimplecal -------------------------------------------------------
+
+show_calendar = 1
+mark_today = 1
+# Hijri week number of each row. Week 1 contains 1 Muharram; weeks start on
+# week_start.
+show_week_numbers = 0
+close_on_unfocus = 0
+close_on_mouseleave = 0
+
+# Command run (through /bin/sh) when you double-click a day or press Enter.
+# It is passed through strftime() with the *Gregorian* date of that day, and
+# these Hijri placeholders are substituted first:
+#   {hy} = Hijri year, {hm} = Hijri month (01-12), {hd} = Hijri day
+# external_viewer = notify-send "%A %d %B %Y" "Hijri: {hy}-{hm}-{hd}"
+
+# Overrides $LANG for GTK (affects text direction, e.g. ar_SA.UTF-8).
+# force_lang = en_US.UTF-8
+
+mainwindow_decorated = 0
+mainwindow_keep_above = 1
+mainwindow_sticky = 0
+mainwindow_skip_taskbar = 1
+mainwindow_resizable = 0
+# mouse | center | none
+mainwindow_position = mouse
+mainwindow_xoffset = 0
+mainwindow_yoffset = 0
+
+# ---- World clocks (optional) ----------------------------------------------------
+# show_timezones = 1
+# clock_format = %a %d %b %H:%M
+# clock_label = Makkah
+# clock_tz = :Asia/Riyadh
+# clock_label = Local
+# clock_tz =
+# clock_label = UTC
+# clock_tz = :UTC
