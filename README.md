@@ -15,6 +15,10 @@ Umm al-Qura is a calculated calendar and can differ by a day from local moon
 sighting. You can adjust for that, but follow your local announcement for
 religious observances.
 
+<p align="center">
+  <img src="https://murena.io/apps/files_sharing/publicpreview/HdGZGxbDsPwa33j?file=/&fileId=773692021&x=2030&y=1248&a=true&etag=28be9901a5c88013388c49caf6402dcd" width="630" alt="Screenshot">
+</p>
+
 ## Build
 
 You need a C++17 compiler, `make`, `pkg-config` and the GTK 3 headers.
